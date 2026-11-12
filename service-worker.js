@@ -11,7 +11,7 @@
  *
  * To force users to pick up new ASSETS: bump CACHE_VERSION.
  */
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13';   // v13 (12-nov-2026): bundle con ORGÁNICA
 const CACHE_NAME = 'avisor-de-partes-ios-' + CACHE_VERSION;
 const RED_TIMEOUT_MS = 4000;
 
@@ -33,7 +33,8 @@ const PRECACHE_URLS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS);
+      // {cache:'reload'}: del servidor, no de la caché HTTP (Pages sirve max-age=600)
+      return cache.addAll(PRECACHE_URLS.map(function (u) { return new Request(u, { cache: 'reload' }); }));
     }).then(function () {
       return self.skipWaiting();
     })
